@@ -459,7 +459,7 @@ Metadata and thumbnails do not prove that the assistant watched a video.
 
 ## Common catalog release
 
-Server 0.16.0 has one 341-tool full catalog for every client, including 102 named
+Server 0.17.0 has one 345-tool full catalog for every client, including 102 named
 People/email operations and 24 Payments tools. Booking/agent consent controls
 their families equally. Use only tools advertised by the current connection;
 provider package and hosted-catalog approval are separate steps.
@@ -492,3 +492,8 @@ state after a known setup/version/cooldown refusal. No extra OAuth scope is need
 ## Support email changes
 
 After setup, use `frontpage_support_address_get`, then `frontpage_support_address_claim` with the new alias, current policy version and explicit user acceptance. This replaces the email in one save. Never retire it first. A rejected replacement leaves the current email working; success preserves the AI/chat switches, saved conversations, knowledge and private team mailbox. Use `frontpage_support_address_retire` only when the user wants to stop incoming email, AI replies and website chat. Respect `canChange` and the date in `nextChangeAt`; every claimed email name stays reserved forever.
+
+
+Store-wide discount codes use the existing Store order and People flow. Create codes with whole `percentOff` 1–99 and `code` (3–32 letters/digits/hyphens/underscores, case-insensitive). New codes start enabled and default to `firstOrderOnly:true`. Eligibility checks prior paid Store orders by checkout email, not newsletter membership. One code per cart; sale prices included, shipping/fees/tax excluded. `expiresOn` is YYYY-MM-DD through end of day UTC. `maxRedemptions` counts paid orders; pending payments reserve slots. Omit optional fields to keep them on update, or pass null to clear expiry/limit. Code names cannot change. Turning a code off affects new checkouts; issued Stripe sessions retain their offer. No deletion or product targeting.
+
+Use `frontpage_store_list_discount_codes` (code/view/offset/limit, maximum 50), `frontpage_store_get_discount_code` (discountId UUID), `frontpage_store_create_discount_code` (code/percentOff/firstOrderOnly?/expiresOn?/maxRedemptions?), and `frontpage_store_update_discount_code` (discountId plus changed rules or enabled). Reads require Business read; writes require Business write and a current site Editor/Admin. Writes require operationId: keep the exact ID and payload for retries. After an uncertain create, inspect saved state by exact code before any new operation. No Stripe credentials or Dashboard coupons are accepted.

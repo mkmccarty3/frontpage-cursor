@@ -34,7 +34,7 @@ Learn more about [Frontpage](https://frontpage.host) and the [Frontpage MCP serv
 
 ## Connect
 
-Download [Frontpage 0.16.0](https://github.com/mkmccarty3/frontpage-cursor/releases/tag/v0.16.0). For direct setup, copy the frontpage entry from mcp.json into the project's .cursor/mcp.json
+Download [Frontpage 0.17.0](https://github.com/mkmccarty3/frontpage-cursor/releases/tag/v0.17.0). For direct setup, copy the frontpage entry from mcp.json into the project's .cursor/mcp.json
 or the user's MCP settings. Open Cursor's MCP settings and connect Frontpage.
 The public client ID frontpage-cursor is not a secret; add no client secret.
 
@@ -58,7 +58,7 @@ then ask for the work you want done. Every request checks the site's current
 plan and your role. MCP access is included on every plan, including Free.
 Installation alone grants no account access.
 
-The shared 0.16.0 server advertises the same 341 named tools and their required
+The shared 0.17.0 server advertises the same 345 named tools and their required
 permissions to every authenticated client. Each call still checks the access
 you approved, your site role and current usage limits.
 
